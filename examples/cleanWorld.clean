@@ -33,13 +33,15 @@ program cleanWorld {
 
     # 4. Relational Operator (<) and AND
     # Note: We test AND inside the loop condition since our grammar allows it in expressions
-    while (startX < 5) {
+    # The robot starts at (0, 0) facing north, so turn east before moving
+    turnRight;
+    while (startX < 4) {
         move;
         startX = startX + 1;
     }
     
     # 5. Testing another relation
-    if (startX == 5) {
+    if (startX == 4) {
         turnRight;
     }
 }
