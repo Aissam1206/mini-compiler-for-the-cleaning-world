@@ -1,0 +1,5 @@
+program failUndef {
+    grid(5, 5);
+    var x : int = 1;
+    y = 5;
+}
