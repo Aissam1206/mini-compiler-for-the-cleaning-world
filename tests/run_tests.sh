@@ -1,45 +1,22 @@
 #!/bin/sh
-# Full Pipeline Runner
-# Usage: ./run_tests.sh
+# Runs every example through the full pipeline.
+# Usage (from anywhere): sh tests/run_tests.sh
+cd "$(dirname "$0")/.." || exit 1
+PY=$(command -v python3 || command -v python)
+failed=0
 
-# 1. Create output directories if they don't exist
-mkdir -p cst ast errors
-
-echo "Starting Build Pipeline..."
-echo "--------------------------------"
-
-# 2. Loop through all .clean source files in the 'tests' folder
-for f in tests/*.clean; do
-  # Check if files exist to avoid errors on empty folders
-  [ -e "$f" ] || continue 
-  
-  name=$(basename "$f" .clean)
-  echo "Processing: $name"
-
-  # STEP 1: PARSE (Source -> CST)
-  # Changed python3 -> python
-  if python parser.py "$f" > "cst/$name.json"; then
-      echo "  [✓] Parser: CST generated"
+# check <file> <text expected in the output>
+check() {
+  if "$PY" interpreter/interpreter.py "$1" 2>&1 | grep -q "$2"; then
+    echo "PASS  $1"
   else
-      echo "  [X] Parser: Failed"
-      continue
+    echo "FAIL  $1 (expected: $2)"
+    failed=1
   fi
+}
 
-  # STEP 2: CONVERT (CST -> AST)
-  # Changed python3 -> python
-  if python converter.py "cst/$name.json" "ast/$name.json"; then
-      echo "  [✓] Converter: AST generated"
-  else
-      echo "  [X] Converter: Failed"
-      continue
-  fi
-
-  # STEP 3: ANALYZE (AST -> Semantic Errors)
-  # Changed python3 -> python
-  python analyzer.py "ast/$name.json" "errors/$name.err.json"
-  echo "  [✓] Analyzer: Check complete (See errors/$name.err.json)"
-  echo ""
-done
-
-echo "--------------------------------"
-echo "Pipeline Finished."
+check examples/cleanWorld.clean "SUCCESS"
+check examples/fail_const.clean "E_CONST_ASSIGN"
+check examples/fail_dup.clean "E_DUP_DECL"
+check examples/fail_undef.clean "E_UNDEFINED"
+exit $failed
