@@ -1,0 +1,5 @@
+program failConst {
+    grid(5, 5);
+    const MAX_VAL : int = 10;
+    MAX_VAL = 5;
+}
