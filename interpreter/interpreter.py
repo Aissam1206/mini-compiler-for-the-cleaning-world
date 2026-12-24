@@ -8,6 +8,12 @@ It simulates a grid world with an agent that can move, turn, clean, and sense di
 
 import sys
 import json
+import os
+
+# Make the other stages importable from the repository folders
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for _folder in ("lexer", "parser", "ast", "semantic"):
+    sys.path.insert(0, os.path.join(_ROOT, _folder))
 from typing import Dict, Any, List, Optional, Tuple
 
 
