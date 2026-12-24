@@ -14,6 +14,16 @@ The project covers the main phases of a compiler/interpreter:
 - Basic semantic analysis
 - Interpretation of a small language
 
+## How to Run
+Requires Python 3, with no other packages.
+
+```sh
+python3 interpreter/interpreter.py examples/cleanWorld.clean --verbose
+sh tests/run_tests.sh
+```
+
+The first command runs an example program through all five stages. The second checks one valid program and three programs with semantic errors.
+
 ## Key Concepts
 - Formal grammars
 - Abstract Syntax Trees (AST)
